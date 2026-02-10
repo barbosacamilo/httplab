@@ -1,0 +1,174 @@
+<html>
+  <head>
+    <title>HTTP Lab</title>
+    <style>
+      :root {
+        --bg: #212121;
+        --surface: #303030; /* inputs / fields */
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.65);
+        --border: rgba(255, 255, 255, 0.12);
+
+        --primary: #0069D9;
+        --primary-hover: #005cc0;
+        --primary-active: #0052aa;
+
+        --focus-ring: rgba(0, 105, 217, 0.22);
+
+        --radius: 4px;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        background: var(--bg);
+        color: var(--text);
+        padding: 28px;
+      }
+
+      /* layout */
+      body > div {
+        max-width: 920px;
+        margin: 0 auto;
+      }
+
+      body > div > div:first-child {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 14px;
+      }
+
+      /* inputs */
+      select,
+      input,
+      textarea,
+      button {
+        font: inherit;
+      }
+
+      select,
+      input,
+      textarea {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 10px 12px;
+        outline: none;
+        transition: border-color 140ms ease, box-shadow 140ms ease;
+      }
+
+      select:hover,
+      input:hover,
+      textarea:hover {
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      select:focus,
+      input:focus,
+      textarea:focus {
+        border-color: rgba(0, 105, 217, 0.75);
+        box-shadow: 0 0 0 4px var(--focus-ring);
+      }
+
+      input#input__url {
+        width: 420px;
+        max-width: 100%;
+      }
+
+      textarea {
+        width: 100%;
+        resize: vertical;
+        line-height: 1.4;
+        padding: 12px;
+      }
+
+      textarea#textarea__response {
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      ::placeholder {
+        color: rgba(255, 255, 255, 0.35);
+      }
+
+      /* button */
+      button#button__send {
+        background: var(--primary);
+        color: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease, background 120ms ease;
+      }
+
+      button#button__send:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 18px rgba(0, 105, 217, 0.22);
+      }
+
+      button#button__send:active {
+        background: var(--primary-active);
+        transform: translateY(0px);
+        filter: brightness(0.98);
+      }
+
+      button#button__send:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 4px var(--focus-ring), 0 10px 18px rgba(0, 105, 217, 0.18);
+      }
+
+      /* sections spacing */
+      body > div > div:nth-child(2),
+      body > div > div:nth-child(3) {
+        margin-top: 12px;
+      }
+
+      textarea[readonly] {
+        background: rgba(255, 255, 255, 0.03);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div>
+      <div>
+        <select id="select__http-method">
+          <option>Select a method</option>
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="PATCH">PATCH</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+
+        <input id="input__url" placeholder="http://127.0.0.1:3000/home" />
+
+        <button id="button__send">Send</button>
+      </div>
+
+      <div>
+        <textarea id="textarea__body" rows="8" placeholder="Type your body here"></textarea>
+      </div>
+
+      <div>
+        <textarea id="textarea__response" rows="8" placeholder="Here you'll see your response"></textarea>
+      </div>
+    </div>
+
+    <script src="./validations.js"></script>
+    <script src="./make-request.js"></script>
+    <script src="./index.js"></script>
+  </body>
+</html>

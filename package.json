@@ -1,0 +1,14 @@
+{
+  "name": "httplab",
+  "version": "1.0.1",
+  "description": "A simple web-based REST API tester",
+  "license": "MIT",
+  "author": "Camilo Barbosa",
+  "type": "module",
+  "bin": {
+    "httplab": "./src/cli.js"
+  },
+  "files": [
+    "src/"
+  ]
+}
